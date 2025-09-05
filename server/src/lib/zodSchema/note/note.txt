@@ -1,0 +1,25 @@
+✅1. Your Task: Set up the schema
+
+import { z } from "zod";
+
+// 🧠 This defines what a valid user looks like
+export const simpleUserSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+});
+
+// 🔄 Auto-generate TypeScript type from schema
+export type SimpleUserType = z.infer<typeof simpleUserSchema>;
+
+
+_________________
+🧐 How it works
+z.object() – defines an object structure
+
+z.string().min() – validates that name is a string and not too short
+
+z.string().email() – checks that the email has a valid format
+
+z.infer<typeof schema> – syncs TypeScript types with your schema for free
+
+

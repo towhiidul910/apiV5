@@ -1,0 +1,170 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  language  String
+  fakeId    String   @unique
+  bio       String
+  version   Float
+  createdAt DateTime @default(now())
+}
+
+
+// model Users {
+//   id          Int     @id
+//   name        String
+//   username    String
+//   email       String
+//   street      String?   // optional
+//   suite       String?
+//   city        String?
+//   zipcode     String?
+//   lat         String?
+//   lng         String?
+//   phone       String
+//   website     String
+//   companyName String?
+//   catchPhrase String?
+//   bs          String?
+// }
+
+
+
+
+model Users {
+  id       Int      @id @default(autoincrement())
+  name     String
+  username String   
+  email    String   
+  phone    String?
+  website  String?
+
+  // Relations
+  address  Address?
+  company  Company?
+  // Relation field (1:N with Post)
+  posts   Post[] // array -> because 1 user can be many posts
+  createdAt DateTime @default(now())
+  isActive  Boolean?  @default(true)
+  deleted Boolean @default(false)
+  deleteAt DateTime?
+  roles Role[] @relation("UserRoles")  // implicit N:M
+  userGroups UserGroups[]                 // link to manual join
+}
+
+model Role {
+  id Int @id @default(autoincrement())
+  role String @unique
+  users Users[] @relation("UserRoles")
+  joinedAt DateTime @default(now())
+  isModerator Boolean @default(false)
+}
+
+
+// we gonna do manual join with group later 
+model Group {
+  id Int @id @default(autoincrement())
+  name String 
+  userGroups UserGroups[]
+}
+
+model UserGroups {
+  id Int @id @default(autoincrement())
+  joinedAt DateTime @default(now())
+  isModerator Boolean @default(false)
+  userId Int
+  groupId Int
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user Users @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])  // prevent duplicate membership
+}
+
+model Post {
+  id Int @id @default(autoincrement())
+  title String
+  body String
+  // Foreign key (N:1 back to Users)
+  userId Int        // this means every post must allays belong to an user, it cannot be nullable, in order to do that we need to add ? after Int userId Int?,  that's why we cannot user disconnect
+  user Users @relation(fields: [userId], references: [id], onDelete: Cascade) // this means if we delete an user all his posts will be deleted too
+  // Relation field (1:N with Post)
+  comments Comment[]  // array -> because 1 user can be many posts
+
+}
+
+model Comment {
+  id Int @id @default(autoincrement())
+  name String
+  email String
+  body String
+  // Foreign key (N:1 back to Post)
+  postId Int
+  user Post @relation(fields: [postId], references: [id], onDelete: Cascade) // this means if we delete a post all its comments will be deleted too
+}
+
+model Address {
+  id       Int     @id @default(autoincrement())
+  street   String
+  suite    String?
+  city     String
+  zipcode  String
+
+  // Relations
+  geo      Geo?
+  user     Users    @relation(fields: [userId], references: [id], onDelete: Cascade) // or we could setNull but that would not make sense because an address must always belong to an user
+  userId   Int     @unique
+}
+
+model Geo {
+  id     Int     @id @default(autoincrement())
+  lat    String
+  lng    String
+
+  // Relations
+  address Address @relation(fields: [addressId], references: [id], onDelete: Cascade)
+  addressId Int  @unique
+}
+
+model Company {
+  id          Int    @id @default(autoincrement())
+  name        String
+  catchPhrase String?
+  bs          String?
+
+  // Relations
+  user   Users? @relation(fields: [userId], references: [id])
+  userId Int?  @unique
+}
+
+
+// model Comment {
+//   id Int @id @default(autoincrement())
+//   postId Int
+//   name String
+//   email String
+//   body String
+// }
+
+// model Post {
+//   userId Int
+//   id Int @id @default(autoincrement())
+//   title String
+//   body String
+// }

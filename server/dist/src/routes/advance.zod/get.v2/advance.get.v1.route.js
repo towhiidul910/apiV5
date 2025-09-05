@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const advance_get_v1_controller_1 = require("../../../controller/advance.zod/get.v2/advance.get.v1.controller");
+const advance_get_v3_controller_1 = require("../../../controller/advance.zod/get/advance.get.v3.controller");
+// import { advancePostV2Controller } from "../../../controller/advance.zod/post/v2/advance.post.v2.controller";
+const router = (0, express_1.Router)();
+router.get("/advance-get-v1", advance_get_v1_controller_1.advanceGetV1Controller);
+router.get("/advance-get-v3", advance_get_v3_controller_1.advanceGetV3Controller);
+exports.default = router;

@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const advance_post_v7_controller_1 = require("../../../../controller/advance.zod/post/NM V4/advance.post.v7.controller");
+const router = (0, express_1.Router)();
+router.post("/metadataBulkUpdateControllerV1", advance_post_v7_controller_1.metadataBulkUpdateControllerV1);
+router.post("/metadataBulkUpdateControllerV2", advance_post_v7_controller_1.metadataBulkUpdateControllerV2);
+router.post("/metadataBulkUpdateControllerV3", advance_post_v7_controller_1.metadataBulkUpdateControllerV3);
+router.post("/metadataBulkUpdateControllerV4", advance_post_v7_controller_1.metadataBulkUpdateControllerV4);
+router.get("/getAllNoneDeletedUserControllerV5", advance_post_v7_controller_1.getAllNoneDeletedUserControllerV5);
+router.delete("/softDeleteUserControllerV6", advance_post_v7_controller_1.softDeleteUserControllerV6);
+router.delete("/softDeleteWithCornUserControllerV7", advance_post_v7_controller_1.softDeleteWithCornUserControllerV7);
+router.post("/ConnectMultiUserToMultiGroupControllerV8", advance_post_v7_controller_1.ConnectMultiUserToMultiGroupControllerV8);
+exports.default = router;

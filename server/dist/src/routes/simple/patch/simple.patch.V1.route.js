@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const simplePatch_V1_controller_1 = require("../../../controller/simple/patch/simplePatch.V1.controller");
+const simplePatch_V2_controller_1 = require("../../../controller/simple/patch/simplePatch.V2.controller");
+const simplePatch_V3_TS_controller_1 = require("../../../controller/simple/patch/simplePatch.V3.TS.controller");
+const v1_validation_1 = require("../../../middlewares/simpleMiddleware/v1.validation");
+const zod_schema_for_patch_5_1 = require("../../../lib/zodSchema/zod.schema.for.patch.5");
+const router = (0, express_1.Router)();
+router.patch("/simple/v1/:fakeId", simplePatch_V1_controller_1.simplePatchControllerV1);
+router.patch("/simple/v2/:fakeId", simplePatch_V2_controller_1.simplePatchControllerV2);
+router.patch("/simple/v3/:fakeId", (0, v1_validation_1.v2validate)(zod_schema_for_patch_5_1.userParamsSchema, "params"), (0, v1_validation_1.v2validate)(zod_schema_for_patch_5_1.userBodySchemaOptional, "body"), simplePatch_V3_TS_controller_1.simplePatchControllerV3);
+exports.default = router;

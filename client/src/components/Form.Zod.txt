@@ -1,0 +1,57 @@
+https://chatgpt.com/c/6899d35f-05ec-832c-a3fc-7c471d9ddcca
+
+Interface = form’s prop blueprint for type safety & clarity.
+
+defaultValues: Optional pre-filled form data (partial).
+
+onSubmit: Required async function for form submit action, returns result or nothing.
+
+submitLabel: Optional button label, defaults to "save".
+
+onSuccess: Optional callback after successful submit.
+
+onError: Optional callback on error during submit.
+
+children: Optional extra React stuff inside the form.
+
+
+
+
+🦕step 1 — **how we take the props in**.
+
+Inside your component:
+
+```ts
+const ReusableUserForm = ({
+  defaultValues,
+  onSubmit,
+  submitLabel = "save",
+  onSuccess,
+  onError,
+  children,
+}: ReusableUserForm) => {
+```
+
+Here’s what’s happening:
+
+* The `({ ... }: ReusableUserForm)` part is **destructuring props** directly in the function parameter.
+* Instead of writing:
+
+  ```ts ❌
+  const ReusableUserForm = (props: ReusableUserForm) => {
+    const defaultValues = props.defaultValues;
+    const onSubmit = props.onSubmit;
+    ...
+  }
+  ```
+
+  we just **unpack** them right there in the function signature.
+* `submitLabel = "save"` sets a **default value** — if the parent doesn’t give you `submitLabel`, it will automatically be `"save"`.
+
+So basically, in **one line**, we’re:
+
+1. **Telling TypeScript** these props must match the `ReusableUserForm` interface.
+2. **Unpacking each prop** into its own variable.
+3. **Setting a default value** for `submitLabel` if it’s missing.
+
+---

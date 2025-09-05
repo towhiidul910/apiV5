@@ -1,0 +1,47 @@
+        
+1. onSubmit in ReusableUserForm type, why are we doing (data: CreateUserInput) => Promise<CreateUserOutput | void> , we just need actually what we need is to actuate "await createUser(data).unwrap();" THIS . and are we expecting function ? a async function in the onSubmit?
+
+2. and in hee const result = await onSubmit(parsed); , what do you mean by we are getting result ? is it asking that is the onSubmit function in the parent successful or not?
+      const result = await onSubmit(parsed);
+// how is  this gonna know that if the onSoubmit function that we pass in parent are actuate ot not, as i know it we would do only just this await onSubmit(parsed); it would means the function we pass in the parent would be actuate  here as if it part of the try catch it self
+
+3. why we are not const result = await onSubmit(parsed).unwrap(); it 
+ try {
+      //...
+     await onSubmit(parsed);
+     //....
+    } catch (err) {/... } 
+    is equal to 
+    try {
+      //...
+     createUser(data).unwrap();
+     //....
+    } catch (err) {/... } 
+isent it?
+
+4. what does reset do in useForm
+
+
+5. can you compare   const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    e.preventDefault();
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === "version" ? parseFloat(value) : value,
+    }));
+  }; with  useEffect(() => {
+    if (defaultValues) reset(defaultValues as Partial<CreateUserInput>);
+  }, [defaultValues, reset]); //! didn't quit get it . are they have same parpuse ? 
+
+      
+7. what is onSuccess?.(result as CreateUserOutput | undefined); // ? this means , what are getting onSuccess from parent and what is it doing here 
+
+8. keyof , typeof what are they , and what are the common uses case of them
+
+
+9. what is the difference between onSubmit={async (data: CreateUserInput): Promise<CreateUserOutput> => { vs   onSubmit={async (data: CreateUserInput): => {
+  
+    
+10. formState: { errors, isSubmitting }, how the formState getting this info from because i didnt pass the isError or isLoading from useSimpleUpdateUserMutation() ? 

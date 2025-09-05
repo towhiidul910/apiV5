@@ -1,0 +1,35 @@
+🦕zod 🦕what is zod
+
+Zod handles input validation in your code (before reaching the database).
+
+Prisma enforces rules on your database, like unique fields (@unique on fakeId).
+
+So:
+
+Zod checks if the input looks right.
+
+Prisma enforces what your DB will allow.
+
+Zod don't talk to database , Prisma do 
+
+You're using both together — and you should.
+
+we need to check the data before doing some thing
+
+
+-------------------
+This just checks:
+
+"Did you send a fakeId?"
+
+"Is it a string with at least 1 character?"
+
+It does NOT check:
+
+“Is this fakeId already used in the database?”
+
+That’s a business logic check, not a validation check.
+
+
+
+and we define it in the zodSchema
